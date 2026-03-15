@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+/* Animated Gradient Background */
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#1d2671,#c33764,#1d2671,#00c6ff);
+background-size:400% 400%;
+animation:bgAnimation 12s ease infinite;
+overflow:hidden;
+position:relative;
+}
+
+/* Gradient animation */
+@keyframes bgAnimation{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating Particles */
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 2px, transparent 2px),
+radial-gradient(white 2px, transparent 2px),
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px);
+background-size:120px 120px, 200px 200px, 80px 80px, 160px 160px;
+background-position:0 0, 40px 60px, 130px 270px, 70px 120px;
+opacity:0.35;
+animation:particlesMove 40s linear infinite;
+}
+
+/* Particle movement */
+@keyframes particlesMove{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-500px);
+}
+}
+
+/* Main Container */
+.container{
+width:520px;
+max-width:95%;
+padding:35px;
+border-radius:18px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+box-shadow:0 20px 50px rgba(0,0,0,0.4);
+border:1px solid rgba(255,255,255,0.2);
+z-index:2;
+}
+
+/* Title */
+h1{
+text-align:center;
+color:white;
+margin-bottom:25px;
+font-weight:600;
+letter-spacing:1px;
+}
+
+/* Form layout */
+.form{
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-bottom:20px;
+}
+
+/* Inputs */
+input{
+padding:12px;
+border-radius:8px;
+border:none;
+outline:none;
+font-size:14px;
+background:rgba(255,255,255,0.9);
+transition:0.3s;
+}
+
+/* Input glow */
+input:focus{
+box-shadow:0 0 10px #00f2fe;
+}
+
+/* Add Button */
+button{
+padding:12px;
+border:none;
+border-radius:8px;
+background:linear-gradient(45deg,#00dbde,#fc00ff);
+color:white;
+font-weight:500;
+cursor:pointer;
+transition:0.3s;
+}
+
+/* Button hover */
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Task list */
+ul{
+list-style:none;
+max-height:280px;
+overflow-y:auto;
+}
+
+/* Task Card */
+li{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+background:rgba(255,255,255,0.95);
+padding:14px;
+margin-top:12px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+/* Hover effect */
+li:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* Task content vertical */
+.task-content{
+display:flex;
+flex-direction:column;
+gap:4px;
+}
+
+/* Task name */
+.task-name{
+font-weight:600;
+color:#222;
+font-size:15px;
+}
+
+/* Task description */
+.task-desc{
+font-size:13px;
+color:#555;
+}
+
+/* Delete button */
+.delete{
+background:linear-gradient(45deg,#ff416c,#ff4b2b);
+border:none;
+padding:6px 12px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:12px;
+transition:0.3s;
+}
+
+/* Delete hover */
+.delete:hover{
+transform:scale(1.1);
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Scrollbar styling */
+ul::-webkit-scrollbar{
+width:6px;
+}
+
+ul::-webkit-scrollbar-thumb{
+background:#999;
+border-radius:10px;
+}
